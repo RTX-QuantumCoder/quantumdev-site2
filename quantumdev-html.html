@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumDev - Roblox Developer Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse-slow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-lg border-b border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+                    <span class="text-3xl">⚡</span>
+                    <span class="text-2xl font-bold gradient-text">QuantumDev</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showPage('home')" class="text-gray-300 hover:text-purple-400">Ana Sayfa</button>
+                    <button onclick="showPage('market')" class="text-gray-300 hover:text-purple-400">Market</button>
+                    <button onclick="showPage('services')" class="text-gray-300 hover:text-purple-400">Hizmetler</button>
+                    <button onclick="showPage('about')" class="text-gray-300 hover:text-purple-400">Hakkında</button>
+                    <button onclick="showPage('contact')" class="text-gray-300 hover:text-purple-400">İletişim</button>
+                </div>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">☰</button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-purple-500">
+            <div class="px-4 py-4 space-y-3">
+                <button onclick="showPage('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-300">Ana Sayfa</button>
+                <button onclick="showPage('market'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-300">Market</button>
+                <button onclick="showPage('services'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-300">Hizmetler</button>
+                <button onclick="showPage('about'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-300">Hakkında</button>
+                <button onclick="showPage('contact'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-300">İletişim</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page">
+        <div class="min-h-screen flex items-center justify-center pt-16 hero-bg">
+            <div class="text-center px-4 max-w-5xl mx-auto">
+                <div class="inline-block mb-6 px-4 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full">
+                    <span class="text-purple-400 text-sm font-medium">🚀 Roblox Developer Solutions</span>
+                </div>
+                
+                <h1 class="text-7xl font-bold mb-6 gradient-text animate-pulse-slow">QuantumDev</h1>
+                <p class="text-2xl text-gray-300 mb-4 font-medium">Profesyonel Script, Model ve Sistem Çözümleri</p>
+                <p class="text-gray-400 mb-12 text-lg">Roblox oyunlarınızı bir üst seviyeye taşıyacak hazır sistemler</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('market')" class="px-8 py-4 btn-primary text-white font-semibold rounded-lg shadow-lg">
+                        Market'i Keşfet
+                    </button>
+                    <button onclick="showPage('services')" class="px-8 py-4 bg-gray-800/50 hover:bg-gray-700 text-white font-semibold rounded-lg border-2 border-purple-500/50 transition">
+                        Özel Proje Yaptır
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="py-20 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-white">
+                    Neden <span class="gradient-text">QuantumDev</span>?
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-800/50 p-8 rounded-xl border border-purple-500/30 hover:border-purple-500 card-hover backdrop-blur">
+                        <div class="text-5xl mb-4">💻</div>
+                        <h3 class="text-xl font-bold text-white mb-3">Kaliteli Kod</h3>
+                        <p class="text-gray-400">Optimize edilmiş, temiz kod yapısı. Performance odaklı geliştirme.</p>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 p-8 rounded-xl border border-blue-500/30 hover:border-blue-500 card-hover backdrop-blur">
+                        <div class="text-5xl mb-4">⚡</div>
+                        <h3 class="text-xl font-bold text-white mb-3">Hızlı Teslimat</h3>
+                        <p class="text-gray-400">Hazır ürünleri anında alın. Özel projeler hızlıca teslim edilir.</p>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 p-8 rounded-xl border border-purple-500/30 hover:border-purple-500 card-hover backdrop-blur">
+                        <div class="text-5xl mb-4">🛒</div>
+                        <h3 class="text-xl font-bold text-white mb-3">Güvenli Ödeme</h3>
+                        <p class="text-gray-400">Roblox Gamepass sistemi ile güvenli ve kolay ödeme.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Page -->
+    <div id="market" class="page hidden">
+        <div class="min-h-screen pt-24 pb-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl font-bold mb-4 text-center gradient-text">Market</h1>
+                <p class="text-gray-400 text-lg text-center mb-12">Oyunlarınız için profesyonel çözümler</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800/50 rounded-xl overflow-hidden border border-purple-500/30 hover:border-purple-500 card-hover backdrop-blur group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop" alt="Admin System" class="w-full h-56 object-cover group-hover:scale-110 transition duration-300">
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-purple-600 text-white text-sm font-semibold rounded-full shadow-lg">Script</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Advanced Admin System</h3>
+                            <p class="text-gray-400 mb-6">Güçlü yönetim paneli ile oyununuzu kontrol altına alın.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-3xl font-bold gradient-text">499 Robux</span>
+                                <a href="https://www.roblox.com/game-pass/123456789" target="_blank" class="px-6 py-3 btn-primary text-white font-semibold rounded-lg inline-flex items-center gap-2">
+                                    Satın Al →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800/50 rounded-xl overflow-hidden border border-purple-500/30 hover:border-purple-500 card-hover backdrop-blur group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=300&fit=crop" alt="City Pack" class="w-full h-56 object-cover group-hover:scale-110 transition duration-300">
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-purple-600 text-white text-sm font-semibold rounded-full shadow-lg">Model</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Futuristic City Pack</h3>
+                            <p class="text-gray-400 mb-6">200+ optimize edilmiş gelecek şehir modeli.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-3xl font-bold gradient-text">799 Robux</span>
+                                <a href="https://www.roblox.com/game-pass/123456790" target="_blank" class="px-6 py-3 btn-primary text-white font-semibold rounded-lg inline-flex items-center gap-2">
+                                    Satın Al →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800/50 rounded-xl overflow-hidden border border-purple-500/30 hover:border-purple-500 card-hover backdrop-blur group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&h=300&fit=crop" alt="Economy System" class="w-full h-56 object-cover group-hover:scale-110 transition duration-300">
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-purple-600 text-white text-sm font-semibold rounded-full shadow-lg">System</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Economy & Shop System</h3>
+                            <p class="text-gray-400 mb-6">Kapsamlı ekonomi sistemi ve mağaza.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-3xl font-bold gradient-text">999 Robux</span>
+                                <a href="https://www.roblox.com/game-pass/123456791" target="_blank" class="px-6 py-3 btn-primary text-white font-semibold rounded-lg inline-flex items-center gap-2">
+                                    Satın Al →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page hidden">
+        <div class="min-h-screen pt-24 pb-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl font-bold mb-4 text-center text-purple-400">Özel Proje Hizmeti</h1>
+                <p class="text-gray-400 text-lg text-center mb-12">Hayal ettiğiniz sistemi gerçeğe dönüştürelim</p>
+
+                <div class="bg-gray-800 rounded-xl border border-purple-500 p-8">
+                    <h2 class="text-2xl font-bold text-white mb-6">Proje Teklifi Formu</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-white mb-2 font-medium">İsim *</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-900 border border-purple-500 rounded-lg text-white" placeholder="Adınız">
+                        </div>
+
+                        <div>
+                            <label class="block text-white mb-2 font-medium">Discord *</label>
+                            <input type="text" id="discord" class="w-full px-4 py-3 bg-gray-900 border border-purple-500 rounded-lg text-white" placeholder="username#0000">
+                        </div>
+
+                        <div>
+                            <label class="block text-white mb-2 font-medium">Proje Tipi *</label>
+                            <select id="projectType" class="w-full px-4 py-3 bg-gray-900 border border-purple-500 rounded-lg text-white">
+                                <option value="">Seçiniz</option>
+                                <option value="script">Script</option>
+                                <option value="system">Sistem</option>
+                                <option value="ui">UI/UX</option>
+                                <option value="other">Diğer</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-white mb-2 font-medium">Bütçe (Robux)</label>
+                            <input type="text" id="budget" class="w-full px-4 py-3 bg-gray-900 border border-purple-500 rounded-lg text-white" placeholder="5000 - 10000">
+                        </div>
+
+                        <div>
+                            <label class="block text-white mb-2 font-medium">Proje Açıklaması *</label>
+                            <textarea id="description" rows="6" class="w-full px-4 py-3 bg-gray-900 border border-purple-500 rounded-lg text-white resize-none" placeholder="Projeniz hakkında detaylı bilgi..."></textarea>
+                        </div>
+
+                        <button onclick="submitForm()" id="submitBtn" class="w-full px-8 py-4 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-lg transition">
+                            📤 Discord'da Gönder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page hidden">
+        <div class="min-h-screen pt-24 pb-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl font-bold mb-4 text-center text-purple-400">Hakkımızda</h1>
+                <p class="text-gray-400 text-lg text-center mb-12">QuantumDev'in hikayesi</p>
+
+                <div class="space-y-8">
+                    <div class="bg-gray-800 rounded-xl border border-purple-500 p-8">
+                        <h2 class="text-2xl font-bold text-white mb-4">Vizyonumuz</h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            QuantumDev olarak amacımız, Roblox geliştiricilerine en kaliteli ve uygun fiyatlı çözümleri sunmak. 
+                            Her geliştirici profesyonel araçlara erişebilmeli ve hayalindeki oyunu gerçekleştirebilmelidir.
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-xl border border-purple-500 p-8">
+                        <h2 class="text-2xl font-bold text-white mb-4">Geliştirici Hakkında</h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            5+ yıllık Roblox geliştirme deneyimi. Lua scripting, 3D modeling, game design ve UI/UX konularında uzman.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page hidden">
+        <div class="min-h-screen pt-24 pb-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl font-bold mb-4 text-center text-purple-400">İletişim</h1>
+                <p class="text-gray-400 text-lg text-center mb-12">Bize ulaşın!</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="https://discord.com" target="_blank" class="bg-gray-800 p-8 rounded-xl border border-purple-500 text-center hover:border-purple-400">
+                        <div class="text-5xl mb-4">💬</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Discord</h3>
+                        <p class="text-gray-400 text-sm">En hızlı yol</p>
+                    </a>
+
+                    <a href="mailto:contact@quantumdev.com" class="bg-gray-800 p-8 rounded-xl border border-blue-500 text-center hover:border-blue-400">
+                        <div class="text-5xl mb-4">📧</div>
+                        <h3 class="text-xl font-bold text-white mb-2">E-Posta</h3>
+                        <p class="text-gray-400 text-sm">contact@quantumdev.com</p>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" class="bg-gray-800 p-8 rounded-xl border border-purple-500 text-center hover:border-purple-400">
+                        <div class="text-5xl mb-4">💻</div>
+                        <h3 class="text-xl font-bold text-white mb-2">GitHub</h3>
+                        <p class="text-gray-400 text-sm">Açık kaynak</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-purple-500 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400">© 2024 QuantumDev. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageName).classList.remove('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form submission
+        async function submitForm() {
+            const name = document.getElementById('name').value;
+            const discord = document.getElementById('discord').value;
+            const projectType = document.getElementById('projectType').value;
+            const budget = document.getElementById('budget').value;
+            const description = document.getElementById('description').value;
+
+            if (!name || !discord || !projectType || !description) {
+                alert('⚠️ Lütfen tüm zorunlu alanları doldurun!');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Gönderiliyor...';
+            btn.classList.add('bg-gray-600', 'cursor-not-allowed');
+            btn.classList.remove('bg-purple-600', 'hover:bg-purple-500');
+
+            const WEBHOOK_URL = "https://discord.com/api/webhooks/1434154034951880957/UdJKGgsJe3PJfSYbQeCcgKcAhW0ytu4vG7XrvkP1Hp6vZazd4emud-9dJFuZWL2KSica";
+
+            const embed = {
+                title: "🚀 Yeni Proje Talebi!",
+                color: 0x9333EA,
+                fields: [
+                    { name: "👤 İsim", value: name, inline: true },
+                    { name: "💬 Discord", value: discord, inline: true },
+                    { name: "📦 Proje Tipi", value: projectType, inline: true },
+                    { name: "💰 Bütçe", value: budget || "Belirtilmedi", inline: true },
+                    { name: "📝 Açıklama", value: description, inline: false }
+                ],
+                timestamp: new Date().toISOString(),
+                footer: { text: "QuantumDev Proje Sistemi" }
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: "QuantumDev Bot",
+                        avatar_url: "https://cdn-icons-png.flaticon.com/512/2620/2620462.png",
+                        embeds: [embed]
+                    })
+                });
+
+                if (response.ok) {
+                    alert('✅ Proje talebiniz başarıyla gönderildi! En kısa sürede Discord üzerinden dönüş yapacağız.');
+                    document.getElementById('name').value = '';
+                    document.getElementById('discord').value = '';
+                    document.getElementById('projectType').value = '';
+                    document.getElementById('budget').value = '';
+                    document.getElementById('description').value = '';
+                } else {
+                    throw new Error('Gönderim başarısız');
+                }
+            } catch (error) {
+                alert('❌ Bir hata oluştu: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '📤 Discord\'da Gönder';
+                btn.classList.remove('bg-gray-600', 'cursor-not-allowed');
+                btn.classList.add('bg-purple-600', 'hover:bg-purple-500');
+            }
+        }
+    </script>
+
+</body>
+</html>
